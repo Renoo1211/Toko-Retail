@@ -15,9 +15,23 @@
                 </a>
 
                 {{-- menu Transaksi --}}
-                <a href="#" class="text-gray-500 hover:text-blue-500 flex items-center gap-1 transition">
+                <a href="{{ route('transactions.create') }}"
+                   class="{{ request()->routeIs('transactions.create')
+                        ? 'text-blue-500 border-b-2 border-blue-500 pb-1'
+                        : 'text-gray-500 hover:text-blue-500' }}
+                        flex items-center gap-1">
                     <span class="material-icons text-base">receipt_long</span>
                     Transaksi
+                </a>
+
+                {{-- menu Riwayat --}}
+                <a href="{{ route('history.index') }}"
+                   class="{{ request()->routeIs('history.index')
+                        ? 'text-blue-500 border-b-2 border-blue-500 pb-1'
+                        : 'text-gray-500 hover:text-blue-500' }}
+                        flex items-center gap-1">
+                    <span class="material-icons text-base">history</span>
+                    Riwayat
                 </a>
             </div>
         </div>

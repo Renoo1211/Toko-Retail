@@ -8,41 +8,44 @@
         @include('navbar')
         <h1 class="text-2xl font-bold mb-5">Tabel Item Toko Retail</h1>
         <button onclick="toggle_modal()" class="bg-blue-500 text-white px-4 py-2 rounded-2xl">+ Tambah Item</button>
-        <table class="table-auto w-full mt-5">
-            <thead>
-                <tr class="bg-gray-300">
-                    <th class="border p-2">Nama Item</th>
-                    <th class="border p-2">Harga</th>
-                    <th class="border p-2">Stok</th>
-                    <th class="border p-2">Deskripsi</th>
-                    <th class="border p-2">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($products as $p)
-                    <tr>
-                        <td class="border p-2">{{ $p->nama_barang }}</td>
-                        <td class="border p-2">Rp. {{ number_format($p->harga_barang,0,',','.') }}</td>
-                        <td class="border p-2">{{ $p->stok }}</td>
-                        <td class="border p-2">{{ $p->deskripsi }}</td>
-                        <td class="border p-2 text-center">
-                            <div class="flex items-center justify-center gap-4">
-                                <button onclick="toggle_edit({{ $p }})" class="text-green-500 font-medium">
-                                    <span class="material-icons">edit</span>
-                                </button>
-                                <button onclick="if(confirm('Yakin ingin menghapus Item ini?')) { document.getElementById('form-delete{{ $p->id }}').submit() }" class="text-red-600 font-medium">
-                                    <span class="material-icons">delete</span>
-                                </button>
-                                <form id="form-delete{{ $p->id }}" action="{{ route('products.destroy', $p->id) }}" method="post" class="hidden">
-                                @csrf
-                                @method('DELETE')
-                                </form>
-                            </div>
-                        </td>
+        <a href="{{ route('products.pdf') }}" class="inline-block bg-red-600 text-white px-4 py-2 rounded-2xl ml-2">Save as PDF</a>
+        <div class="mt-5 border border-gray-300 rounded-2xl overflow-hidden shadow-sm">
+            <table class="table-auto w-full border-collapse">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700">
+                        <th class="border-b border-r last:border-r-0 border-gray-300 p-3">Nama Item</th>
+                        <th class="border-b border-r last:border-r-0 border-gray-300 p-3">Harga</th>
+                        <th class="border-b border-r last:border-r-0 border-gray-300 p-3">Stok</th>
+                        <th class="border-b border-r last:border-r-0 border-gray-300 p-3">Deskripsi</th>
+                        <th class="border-b border-r last:border-r-0 border-gray-300 p-3">Aksi</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="[&>tr:last-child>td]:border-b-0">
+                    @foreach ($products as $p)
+                        <tr class="hover:bg-gray-50">
+                            <td class="border-b border-r last:border-r-0 border-gray-300 p-3">{{ $p->nama_barang }}</td>
+                            <td class="border-b border-r last:border-r-0 border-gray-300 p-3">Rp. {{ number_format($p->harga_barang,0,',','.') }}</td>
+                            <td class="border-b border-r last:border-r-0 border-gray-300 p-3">{{ $p->stok }}</td>
+                            <td class="border-b border-r last:border-r-0 border-gray-300 p-3">{{ $p->deskripsi }}</td>
+                            <td class="border-b border-r last:border-r-0 border-gray-300 p-3 text-center">
+                                <div class="flex items-center justify-center gap-4">
+                                    <button onclick="toggle_edit({{ $p }})" class="text-green-500 font-medium">
+                                        <span class="material-icons">edit</span>
+                                    </button>
+                                    <button onclick="if(confirm('Yakin ingin menghapus Item ini?')) { document.getElementById('form-delete{{ $p->id }}').submit() }" class="text-red-600 font-medium">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                    <form id="form-delete{{ $p->id }}" action="{{ route('products.destroy', $p->id) }}" method="post" class="hidden">
+                                    @csrf
+                                    @method('DELETE')
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
         <!-- Modal Tambah -->
         <div id="modal-tambah-item" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
             <div class="bg-white p-6 rounded-2xl shadow-lg w-96">
